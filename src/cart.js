@@ -17,6 +17,6 @@ export function applyDiscount(cents, percent) {
 /** Subtotal, then discount, then shipping (free from 50.00). */
 export function total(items, { discount = 0, shipping = 499 } = {}) {
   const afterDiscount = applyDiscount(subtotal(items), discount)
-  const ship = afterDiscount >= 5000 || afterDiscount === 0 ? 0 : shipping
+  const ship = afterDiscount > 5000 || afterDiscount === 0 ? 0 : shipping
   return afterDiscount + ship
 }
